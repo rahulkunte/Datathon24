@@ -1,0 +1,262 @@
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f3f4f6;
+  --border: #e3e5e8;
+  --text: #191919;
+  --text-muted: #666666;
+  --focus: #257de0;
+
+  /* Map layers, also read by app.js. Distinguishable with colour vision deficiency. */
+  --ambulance: #257de0;
+  --mug: #4a2fa8;
+  --pit: #c2417a;
+  --hospital: #4b5563;
+  --aed: #00b894;
+  --proposed: #f47230;
+  --drive: #257de0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+}
+
+.panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 340px;
+  max-height: calc(100vh - 32px);
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 12%);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+header p:last-child {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+button {
+  padding: 8px;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--surface-muted);
+}
+
+button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--text);
+  border-color: var(--text);
+}
+
+fieldset {
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+legend {
+  float: left; /* keeps the legend below the divider */
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+legend + * {
+  clear: both;
+}
+
+.segments {
+  display: flex;
+  padding: 3px;
+  background: var(--surface-muted);
+  border-radius: 8px;
+}
+
+.segments label {
+  position: relative;
+  flex: 1;
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segments span {
+  display: block;
+  padding: 4px 0;
+  color: var(--text-muted);
+  text-align: center;
+  border-radius: 6px;
+}
+
+.segments :checked + span {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.layer input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+.layer output {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.dot,
+.area,
+.ramp {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+  font: 700 10px/18px system-ui, sans-serif;
+  text-align: center;
+  background: var(--color);
+  border-radius: 50%;
+}
+
+.dot.aed {
+  width: 10px;
+  height: 10px;
+  margin: 4px;
+}
+
+.area {
+  background: color-mix(in srgb, var(--color) 25%, transparent);
+  border: 2px solid var(--color);
+  border-radius: 5px;
+}
+
+.ramp {
+  background: linear-gradient(90deg, #fbd0cf, #ec4647, #8f1d1e);
+  border-radius: 5px;
+}
+
+.ambulance { --color: var(--ambulance); }
+.mug { --color: var(--mug); }
+.pit { --color: var(--pit); }
+.hospital { --color: var(--hospital); }
+.aed { --color: var(--aed); }
+.proposed { --color: var(--proposed); }
+
+footer {
+  padding-top: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  display: inline-block;
+  margin-top: 6px;
+  color: inherit;
+}
+
+summary {
+  cursor: pointer;
+}
+
+:focus-visible,
+.segments :focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.maplibregl-popup-content {
+  padding: 8px 12px;
+  font: 13px/1.4 system-ui, sans-serif;
+  border-radius: 8px;
+}
+
+.maplibregl-popup-content strong {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  #map {
+    position: sticky;
+    top: 0;
+    height: 55vh;
+  }
+
+  .panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-height: none;
+    margin-top: -14px;
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+}
