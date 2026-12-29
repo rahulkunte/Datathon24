@@ -1,4 +1,6 @@
-# KUL Datathon 2024: AED placement in Belgium
+# AED placement in Belgium
+
+**Winner of Best Model and Best Overall at the KU Leuven Datathon 2024.**
 
 **[Open the interactive dashboard](https://rahulkunte.github.io/Datathon24/)**
 
@@ -10,6 +12,24 @@ in Belgium. A dashboard maps the areas that vehicles or AEDs cannot reach in tim
 proposals for new AED locations.
 
 ![Title slide](img/title.png)
+
+## What we did
+
+- Combined the locations of about 15,000 AEDs with those of ambulances, MUGs (emergency doctor
+  teams) and PITs (paramedic teams), and with past cardiac arrest interventions.
+- Calculated the area each vehicle can reach within 6 minutes by car, and the area within a
+  3 minute walk of an AED in Antwerp, Kortrijk, Leuven and Ostend.
+- Merged those areas to find the gaps, and proposed three new AED locations in Merksem, Antwerp.
+
+One lesson: being close is not the same as being reachable. Some places right next to a covered
+road fall outside the coverage because of how the roads connect.
+
+## Team
+
+This was a team project with [Shinichi99](https://github.com/Shinichi99) and
+[aphdinh](https://github.com/aphdinh). [Rahul Kunte](https://rahulkunte.com) did the travel-time and
+coverage gap analysis and built the maps. The code was refactored and the dashboard rebuilt after the
+datathon.
 
 ## Run the dashboard locally
 
