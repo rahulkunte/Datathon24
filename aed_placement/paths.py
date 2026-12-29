@@ -1,5 +1,6 @@
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-RAW = DATA / "raw"
-PROCESSED = DATA / "processed"
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+PROCESSED = ROOT / "data" / "processed"
+SITE_DATA = ROOT / "site" / "data"

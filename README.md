@@ -1,13 +1,17 @@
 # KUL Datathon 2024: AED placement in Belgium
 
-![Title slide](img/title.png)
+**[Open the interactive dashboard](https://rahulkunte.github.io/Datathon24/)**
+
+[![Dashboard showing AED coverage and proposed AEDs in Antwerp](img/dashboard.png)](https://rahulkunte.github.io/Datathon24/)
 
 Placing AEDs well is crucial to surviving a cardiac arrest. This project combines the locations of
 AEDs and emergency vehicles (ambulance, MUG and PIT) with historical cardiac arrest interventions
 in Belgium. A dashboard maps the areas that vehicles or AEDs cannot reach in time, to support
 proposals for new AED locations.
 
-## Run the dashboard
+![Title slide](img/title.png)
+
+## Run the dashboard locally
 
 Requires Python 3.11 or later. All the data the dashboard needs is in the repository.
 
@@ -15,10 +19,15 @@ Requires Python 3.11 or later. All the data the dashboard needs is in the reposi
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m aed_placement.dashboard
+python -m aed_placement.export_map
+python -m http.server --directory site
 ```
 
-Then open http://127.0.0.1:8050. Run the tests with `python -m pytest`.
+Then open http://localhost:8000. Run the tests with `python -m pytest`.
+
+The dashboard is a static page in `site/`, drawn with [MapLibre](https://maplibre.org/).
+`export_map` converts the processed data to the map layers it loads. Every push to `main` runs the
+tests and publishes the page to GitHub Pages.
 
 ## Regenerate the data
 
@@ -62,6 +71,7 @@ missing and saves after each one, so it can be stopped and resumed.
   `interventions1-3` and `cad9` files.
 - Some response times are negative or implausibly long, mostly from `cad9`. Filter them before
   computing statistics.
-- Ambulance accessibility covers only the provinces of Antwerp, Flemish Brabant and West Flanders.
+- The dashboard leaves out interventions without valid coordinates in Belgium and rounds the rest to
+  about 100 m. It shows AEDs only for the cities in `walking_aed.csv`.
 
 Walking areas: © openrouteservice.org by HeiGIT | Map data © OpenStreetMap contributors

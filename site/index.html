@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AED placement in Belgium</title>
+    <meta
+      name="description"
+      content="Interactive map of AED and emergency vehicle accessibility in Belgium. KU Leuven Datathon 2024."
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css"
+      integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      defer
+      src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"
+      integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main id="map" aria-label="Map of Belgium"></main>
+
+    <aside class="panel">
+      <header>
+        <p class="eyebrow">KU Leuven Datathon 2024</p>
+        <h1>Where should Belgium place its next AEDs?</h1>
+        <p>
+          Compare where cardiac arrests happen with the areas that emergency vehicles and
+          defibrillators (AEDs) reach in time.
+        </p>
+      </header>
+
+      <div class="views" role="group" aria-label="Views">
+        <button type="button" data-view="belgium">Belgium overview</button>
+        <button type="button" data-view="antwerp">Antwerp proposal</button>
+      </div>
+
+      <form id="controls">
+        <fieldset>
+          <legend>Reachable within 6 min by car</legend>
+          <div class="segments">
+            <label><input type="radio" name="drive" value="none" /><span>Off</span></label>
+            <label><input type="radio" name="drive" value="any" /><span>Any</span></label>
+            <label><input type="radio" name="drive" value="ambulance" /><span>Amb.</span></label>
+            <label><input type="radio" name="drive" value="mug" /><span>MUG</span></label>
+            <label><input type="radio" name="drive" value="pit" /><span>PIT</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Emergency vehicles</legend>
+          <label class="layer">
+            <input type="checkbox" name="ambulance" />
+            <i class="dot ambulance">A</i>Ambulance<output></output>
+          </label>
+          <label class="layer">
+            <input type="checkbox" name="mug" />
+            <i class="dot mug">M</i>MUG <small>doctor and nurse</small><output></output>
+          </label>
+          <label class="layer">
+            <input type="checkbox" name="pit" />
+            <i class="dot pit">P</i>PIT <small>nurse</small><output></output>
+          </label>
+          <label class="layer">
+            <input type="checkbox" name="hospital" />
+            <i class="dot hospital">H</i>Hospitals<output></output>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Defibrillators</legend>
+          <label class="layer">
+            <input type="checkbox" name="aed" />
+            <i class="dot aed"></i>AEDs in four cities<output></output>
+          </label>
+          <label class="layer">
+            <input type="checkbox" name="walk_aed" />
+            <i class="area aed"></i>Within a 3 min walk of an AED
+          </label>
+          <label class="layer">
+            <input type="checkbox" name="proposed" />
+            <i class="area proposed"></i>Proposed new AEDs<output></output>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Demand</legend>
+          <label class="layer">
+            <input type="checkbox" name="arrest" />
+            <i class="ramp"></i>Cardiac arrest interventions<output></output>
+          </label>
+        </fieldset>
+      </form>
+
+      <footer>
+        <details>
+          <summary>About the data</summary>
+          <p>
+            AEDs are shown for Antwerp, Kortrijk, Leuven and Ostend only. Walking areas are
+            approximate and outline whole blocks. Intervention locations are rounded to about
+            100 m, and those with missing or invalid coordinates are left out. Several vehicles
+            can respond to the same arrest.
+          </p>
+          <p>
+            Driving areas: HERE. Walking areas: © openrouteservice.org by HeiGIT, map data ©
+            OpenStreetMap contributors.
+          </p>
+        </details>
+        <a href="https://github.com/rahulkunte/Datathon24">Code and data on GitHub</a>
+      </footer>
+    </aside>
+  </body>
+</html>
