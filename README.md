@@ -30,9 +30,11 @@ need the files from the [organiser's dataset](https://kul-datathon-jobfair.netli
 |---|---|---|
 | `python -m aed_placement.cardiac` | Extract cardiac arrest and cardiac problem cases | Raw data |
 | `python -m aed_placement.geocode` | Add coordinates to the AED, MUG and PIT locations | Raw data, `GOOGLE_MAPS_API_KEY` |
-| `python -m aed_placement.isolines DATASET` | Request missing driving or walking polygons | `HERE_API_KEY` |
+| `python -m aed_placement.isolines DATASET` | Request missing driving or walking polygons | `HERE_API_KEY` (driving) or `ORS_API_KEY` (walking) |
 
-The API keys are read from environment variables. `DATASET` is the name of a `driving_*`,
+The API keys are read from environment variables. Driving areas come from the HERE API and walking
+areas from [openrouteservice](https://openrouteservice.org/) (get a key at
+[account.heigit.org](https://account.heigit.org)). `DATASET` is the name of a `driving_*`,
 `walking_aed` or `proposed_aeds` file without `.csv`. The command only requests polygons that are
 missing and saves after each one, so it can be stopped and resumed.
 
@@ -42,8 +44,8 @@ missing and saves after each one, so it can be stopped and resumed.
 |---|---|
 | `{aed,mug,pit}_locations.parquet` | Locations with coordinates |
 | `driving_{ambulance,mug,pit}.csv` | Areas reachable by car in 3 and 6 minutes (`DT_3`, `DT_6`) |
-| `walking_aed.csv` | AEDs in Antwerp, Kortrijk, Leuven and Ostend, with the area within a 3 minute walk at 1.5 m/s (`WT_3m1p5`) |
-| `proposed_aeds.csv` | The three AED locations proposed in Antwerp |
+| `walking_aed.csv` | AEDs in Antwerp, Kortrijk, Leuven and Ostend, with the area within a 270 m walk, or 3 minutes at 1.5 m/s (`WT_3m1p5`) |
+| `proposed_aeds.csv` | The three AED locations proposed in Antwerp, with the same walking area |
 | `cardiac_arrest.csv`, `cardiac_problem.csv` | Interventions, with response times in minutes |
 | `hospitals.csv` | Hospital campuses |
 | `ratio.csv` | AEDs and vehicles per cardiac case by province. The code that produced it is not available |
@@ -51,11 +53,15 @@ missing and saves after each one, so it can be stopped and resumed.
 
 ## Known limitations
 
-- Only 81 of the 803 AEDs in `walking_aed.csv` have a walking polygon, so the AED accessibility
-  layer is incomplete.
-- The proposed AEDs have no walking polygons yet and appear only as points.
+- The walking areas are approximate. openrouteservice outlines whole blocks where HERE, used during
+  the datathon, followed the streets. Its areas are about four times larger, so gaps in AED coverage
+  look smaller than in the original presentation.
+- Some walking areas extend well beyond 270 m from the AED, mostly in the port of Antwerp, and a few
+  do not contain the AED because the nearest path is some distance away.
 - Some interventions have missing or impossible coordinates, inherited from the raw
   `interventions1-3` and `cad9` files.
 - Some response times are negative or implausibly long, mostly from `cad9`. Filter them before
   computing statistics.
 - Ambulance accessibility covers only the provinces of Antwerp, Flemish Brabant and West Flanders.
+
+Walking areas: © openrouteservice.org by HeiGIT | Map data © OpenStreetMap contributors
